@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Label | B2 TDL Learning Unit</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f6;--ink:#1b3a44;--mute:#4e6870;--line:#d8cfc8;--a:#16697A;--s:#82C0CC;--t:#F1F7F9;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Mulish,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.stage,.kicker,nav a,button,.btn{font-family:Rubik,system-ui,sans-serif}
+h1,h2,h3{line-height:1.2}
+a{color:#16697A}
+header{background:#EDE7E3;color:var(--ink);padding:12px max(20px,calc((100% - 860px)/2));font:700 13px Rubik,sans-serif;letter-spacing:.12em;border-bottom:2px solid var(--line)}
+header span{font-weight:500;color:#B86A00}
+main{max-width:none;margin:0;padding:0}
+.kicker,.stage{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B86A00}
+.stage{color:var(--a)}
+h1{font-size:clamp(40px,10vw,72px);font-weight:700;margin:8px 0 12px;color:var(--ink)}
+h2{font-size:26px;margin:8px 0 14px;color:var(--a)}
+h2:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--a);margin-right:10px;box-shadow:12px 6px 0 -3px var(--s)}
+h3{font-size:18px;margin:0 0 8px}
+.lead{font-size:20px;font-weight:600;max-width:560px}.hero p{max-width:560px;color:var(--mute)}
+.meta{color:var(--mute);font-size:14px;margin-top:15px;font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line);padding:8px max(12px,calc((100% - 860px)/2));display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink);font:500 14px Rubik,sans-serif;padding:6px 12px;border-radius:99px;background:var(--s);border:0}
+nav a:hover{background:var(--a);color:#fff}
+section{position:relative;background:var(--t);padding:40px max(20px,calc((100% - 860px)/2)) 36px;border-radius:30px 30px 0 0;margin-top:-22px;border:0;scroll-margin-top:50px}
+#overview h1{font-size:30px;margin:0 0 16px;color:var(--a)}
+#overview h2{margin-top:30px}
+.lead2{font-size:20px}
+.card,.activity{background:#fff;border:2px solid var(--s);border-radius:16px;padding:18px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--s);border-radius:10px;font:inherit;color:var(--ink);background:#fff;margin:4px 0 10px}
+textarea{min-height:90px;resize:vertical}
+input[type=radio],input[type=checkbox]{width:auto;margin-right:8px;accent-color:var(--a)}
+button,.btn{display:inline-block;background:var(--a);color:#fff;border:0;border-radius:99px;padding:10px 18px;font:500 15px Rubik,sans-serif;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--a)}
+.note{background:var(--s);border:2px dashed var(--a);border-radius:14px;padding:14px 18px;margin:14px 0}
+.small{font-size:14px;color:var(--mute)}.result{font-weight:700;color:var(--a);margin-top:8px}
+.choice{display:block;background:#fff;border:2px solid var(--s);border-radius:14px;padding:11px 14px;margin:8px 0;font-weight:400;cursor:pointer;transition:background .15s,border-color .15s}
+.choice:hover{background:var(--t);border-color:var(--a)}
+.choice:has(input:checked){background:var(--s);border-color:var(--a);font-weight:600}
+.video{background:var(--a);color:#fff;text-align:center;padding:30px 20px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.video .btn{background:#fff;color:var(--ink);margin-top:6px}
+details{background:#fff;border:2px solid var(--s);border-radius:14px;margin:10px 0}
+details.card{padding:0}
+details[open]{border-color:var(--a)}
+summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:center;gap:12px;font:500 16px Rubik,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";width:28px;height:28px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;flex:none;font-size:18px}
+details[open] summary:before{content:"–"}
+details>:not(summary){margin-left:18px;margin-right:18px}
+details>:last-child{margin-bottom:16px}
+ul{padding-left:22px}li{margin:4px 0}
+footer{background:#EDE7E3;color:var(--mute);font-size:14px;padding:26px max(20px,calc((100% - 860px)/2)) 36px;margin-top:-22px;position:relative;border-radius:30px 30px 0 0}
+
+[hidden]{display:none!important}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:32px}.pn .btn{margin:0}
+
+[data-c="overview"]{--a:#16697A;--s:#82C0CC;--t:#F1F7F9}
+[data-c="s4"]{--a:#C77700;--s:#FFA62B;--t:#FFF4E3}
+[data-c="s5"]{--a:#2D7F96;--s:#BFE0E8;--t:#EDE7E3}
+[data-c="materials"]{--a:#16697A;--s:#FFD08A;--t:#FFF8EC}
+[data-c="s6"]{--a:#2D7F96;--s:#82C0CC;--t:#EEF6F8}
+[data-c="s7"]{--a:#C77700;--s:#EDE7E3;--t:#FFFBF4}
+[data-c="s8"]{--a:#16697A;--s:#FFC477;--t:#EDE7E3}
+[data-c="s9"]{--a:#2D7F96;--s:#9CCDD8;--t:#FAF6F2}
+[data-c="s10"]{--a:#B86A00;--s:#BFE0E8;--t:#F1F7F9}
+[data-c="refs"]{--a:#16697A;--s:#EDE7E3;--t:#FAF6F2}
+[data-c="teacher"]{--a:#16697A;--s:#82C0CC;--t:#F1F7F9}
+[data-c="student"]{--a:#C77700;--s:#FFA62B;--t:#FFF4E3}
+
+[hidden]{display:none!important}
+section{display:none;margin:0;border-radius:0;min-height:80vh}section.on{display:block}
+header{display:flex;justify-content:space-between;align-items:center}header a{color:var(--ink);text-decoration:none}header span{float:none!important}
+nav{--a:#16697A}
+nav a{background:var(--s)}nav a:hover,nav a.cur{background:var(--a);color:#fff}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:32px}.pn .btn{margin:0}
+footer{margin:0;border-radius:0}
+.home{min-height:100vh;padding:36px 20px;background:radial-gradient(circle at 10% 14%,#82C0CC 0 70px,transparent 71px),radial-gradient(circle at 92% 90%,#FFA62B 0 110px,transparent 111px),radial-gradient(circle at 90% 6%,#489FB5 0 60px,transparent 61px),radial-gradient(circle at 4% 92%,#FFD08A 0 80px,transparent 81px),#EDE7E3;overflow:hidden}
+.menu[data-c=student]{background:radial-gradient(circle at 8% 12%,#FFD08A 0 70px,transparent 71px),radial-gradient(circle at 92% 88%,#82C0CC 0 110px,transparent 111px),radial-gradient(circle at 90% 8%,#489FB5 0 60px,transparent 61px),#FFF4E3}
+.menu[data-c=teacher]{background:radial-gradient(circle at 8% 12%,#82C0CC 0 70px,transparent 71px),radial-gradient(circle at 92% 88%,#FFA62B 0 110px,transparent 111px),#F1F7F9}
+.wrap{max-width:860px;margin:0 auto}
+.home .kicker{color:#B86A00}.home p{color:var(--mute)}.home h1{margin-top:8px}
+.roles,.pick{display:grid;gap:14px;margin-top:14px}
+.roles{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pick{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.roles a,.pick a{display:block;text-decoration:none;color:var(--ink);background:var(--s);border:2px solid var(--a);border-radius:20px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.08);transition:transform .15s;cursor:pointer}
+.roles a{padding:26px}
+.roles a:hover,.pick a:hover{background:var(--a);color:#fff;transform:translateY(-3px)}
+.roles svg,.pick svg{width:46px;height:46px;margin-bottom:8px;stroke:var(--a);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pick svg text{stroke:none;fill:var(--a);font-family:Rubik,Arial,sans-serif;font-weight:700}
+.roles a:hover svg,.pick a:hover svg{stroke:#fff}.pick a:hover svg text{fill:#fff}
+.roles b{font:700 26px Rubik,sans-serif;display:block}.roles span{font-size:15px}
+.pick .top{display:block;font:700 11px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.pick b{font:700 20px Rubik,sans-serif;display:block;margin-top:2px}
+
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.mt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;color:var(--ink);border:2px solid var(--s);border-radius:18px;padding:10px 12px;min-width:84px;flex:1 1 84px;font:500 13px Rubik,sans-serif;transition:transform .1s}
+.mt .e{font-size:32px;line-height:1.1}.mt:active{transform:scale(.94)}
+.mt.has{background:var(--s);border-color:var(--a)}
+.mt .n{position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;border-radius:12px;background:var(--a);color:#fff;font:700 12px/24px Rubik,sans-serif;text-align:center;display:none}
+.mt.has .n{display:block}
+.reset{background:none;color:var(--mute);border:0;text-decoration:underline;padding:4px 0;font:400 13px Mulish,sans-serif}
+.namebox{margin:18px 0 6px}.namebox input{margin-bottom:6px}.namebox .small.err{color:#b3261e;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.actions .btn{margin:0}
+.savebox pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--t);border-radius:10px;padding:12px;margin:0 0 4px}
+</style></head>
+<body>
+<main>
+<div id="home" class="home"><div class="wrap"><div class="kicker">Text-Driven Learning · Video-based unit</div><h1>Beyond the Label</h1><div class="lead">Are people really what others think they are?</div>
+<p>Explore how labels, expectations and first impressions can affect the way we see people. Watch <i>Class Clown</i> and respond to Craig's story.</p>
+<div class="meta">Age: 17–19 · Level: B2 Upper-Intermediate · Skills: Listening, Speaking, Reading, Writing</div><p class="sm" style="margin:24px 0 0"><b>Who are you? Tap to start.</b></p><div class="roles"><a href="#teacher" data-go="teacher" data-c="teacher"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 8.5h6M7 11.5h4M8 20h8M12 16v4"/></svg><b>Teacher</b><span>Lesson overview, materials and references.</span></a><a href="#student" data-go="student" data-c="student"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v13"/></svg><b>Student</b><span>Do the activities, Stage 4 to 10.</span></a></div></div></div>
+<div id="menu-teacher" class="home menu" data-c="teacher" hidden><div class="wrap"><a class="btn alt" href="#" data-go="home">← Home</a><div class="kicker" style="margin-top:22px">Teacher</div><h1 style="font-size:clamp(34px,8vw,56px)">Lesson guide</h1><div class="pick"><a href="#overview" data-go="overview" data-c="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="top">Overview</span><b>Lesson overview</b></a><a href="#materials" data-go="materials" data-c="materials"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span class="top">Materials</span><b>Video & transcript</b></a><a href="#refs" data-go="refs" data-c="refs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v13"/></svg><span class="top">References</span><b>Sources & framework</b></a></div></div></div><div id="menu-student" class="home menu" data-c="student" hidden><div class="wrap"><a class="btn alt" href="#" data-go="home">← Home</a><div class="kicker" style="margin-top:22px">Student</div><h1 style="font-size:clamp(34px,8vw,56px)">Your activities</h1><div class="card namebox"><label for="sname">Your name</label><input id="sname" type="text" placeholder="Write your full name here" autocomplete="name"><div class="small" id="nhint">Write your name first, then tap a card to start.</div></div><div class="pick"><a href="#s4" data-go="s4" data-c="s4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">4</text></svg><span class="top">Stage 4 · Readiness activity</span><b>Before You Watch</b></a><a href="#s5" data-go="s5" data-c="s5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">5</text></svg><span class="top">Stage 5 · Experiential activity</span><b>Watch the whole story</b></a><a href="#s6" data-go="s6" data-c="s6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">6</text></svg><span class="top">Stage 6 · Intake response</span><b>Your first response</b></a><a href="#s7" data-go="s7" data-c="s7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">7</text></svg><span class="top">Stage 7 · First development activity</span><b>A message from Craig</b></a><a href="#s8" data-go="s8" data-c="s8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">8</text></svg><span class="top">Stage 8 · Input response</span><b>Notice the expressions</b></a><a href="#s9" data-go="s9" data-c="s9"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">9</text></svg><span class="top">Stage 9 · Research activity</span><b>One quick discovery</b></a><a href="#s10" data-go="s10" data-c="s10"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-family="Rubik">10</text></svg><span class="top">Stage 10 · Second development activity</span><b>Improve your diary</b></a><a href="#materials" data-go="materials" data-c="materials"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span class="top">Materials</span><b>Video & transcript</b></a></div></div></div>
+<div id="app" hidden>
+<header><a href="#" id="hb" data-go="home">← BEYOND THE LABEL</a><span>B2 ENGLISH LESSON</span></header>
+<nav id="nav"></nav>
+<section id="overview" data-c="overview">
+<h1>Beyond the Label</h1>
+<p class="lead2">In this lesson, learners watch and respond to a short film about social labels, academic expectations and the pressure to fit in.</p>
+<p>The lesson encourages learners to explore how people may be misunderstood when others judge them by one label. Through a sequence of personal, reflective and language-focused activities, learners connect the film to their own experiences, express their opinions, notice meaningful expressions and develop a short piece of writing.</p>
+<h2>Lesson outcomes</h2>
+<p>By the end of this lesson, learners will be able to:</p>
+<ul>
+<li>watch and understand the main ideas and relationships in the short film <i>Class Clown</i>;</li>
+<li>identify how labels and expectations may affect a person's feelings;</li>
+<li>share personal opinions and respond to other perspectives;</li>
+<li>understand selected figurative expressions in context;</li>
+<li>write and improve a short diary entry from Craig's perspective.</li>
+</ul>
+<h2>Materials</h2>
+<ul>
+<li>Lesson materials: <i>Beyond the Label</i> interactive learning unit</li>
+<li>Video: <a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/17aCrPBiC1kErmx1uXbZ2Wp30qmxI8Nt8">Class Clown – Google Drive video folder</a></li>
+<li>Video transcript: expandable transcript provided below in Learning Materials</li>
+<li>Notebook or digital worksheet</li>
+</ul>
+<h2>Procedure</h2>
+<p>Follow Stages 4–10 of Tomlinson’s Text-Driven Learning framework in order, from preparing to watch the film to improving your diary entry.</p>
+<div class="note">Your answers are not saved or submitted automatically. Before closing this page, record your answers, including your selected choices and both diary drafts, in a notebook or digital document. Add your name and stage numbers, and submit your work as instructed by your teacher.</div>
+</section><section id="s4" data-c="s4"><div class="stage">TDL Stage 4 · Readiness activity</div><h2>Before You Watch</h2>
+<p>Get your mind ready for the story. There are no right or wrong personal feelings. Complete the short activity.</p>
+
+<div class="activity"><h3>Activity · Predict the story</h3><p>The film is called <i>Class Clown</i>. What do you think the story may show?</p>
+<label class="choice"><input type="radio" name="predict" value="A student who is always funny but may have problems">A student who is always funny but may have problems</label>
+<label class="choice"><input type="radio" name="predict" value="A student who finds school very easy">A student who finds school very easy</label>
+<label class="choice"><input type="radio" name="predict" value="A teacher who wants to become a comedian">A teacher who wants to become a comedian</label>
+<label class="choice"><input type="radio" name="predict" value="A group preparing for a school show">A group preparing for a school show</label>
+<div class="note">Keep your prediction in mind. You will see whether it matches the story after watching.</div>
+</div>
+</section><section id="s5" data-c="s5"><div class="stage">TDL Stage 5 · Experiential activity</div><h2>Watch the whole story</h2>
+<p>Watch the video from beginning to end. Focus on what happens, how the characters behave and how they may feel.</p>
+<div class="card"><h3>Activity · Mood tap</h3>
+<p>Imagine you are in the story. While you watch, tap the face that matches how you feel. Tap again whenever your feeling changes. There are no right or wrong answers and no comprehension questions.</p>
+<div class="moods">
+<button type="button" class="mt" data-m="Surprised"><span class="e">😮</span><span class="l">Surprised</span><span class="n"></span></button>
+<button type="button" class="mt" data-m="Sad"><span class="e">😢</span><span class="l">Sad</span><span class="n"></span></button>
+<button type="button" class="mt" data-m="Angry"><span class="e">😠</span><span class="l">Angry</span><span class="n"></span></button>
+<button type="button" class="mt" data-m="Worried"><span class="e">😟</span><span class="l">Worried</span><span class="n"></span></button>
+<button type="button" class="mt" data-m="Hopeful"><span class="e">🙂</span><span class="l">Hopeful</span><span class="n"></span></button>
+</div><button type="button" class="reset" id="mreset">Reset taps</button></div>
+<div class="video"><h3>Class Clown · Video</h3><p>Open the Google Drive folder and select the Class Clown video.</p><a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/17aCrPBiC1kErmx1uXbZ2Wp30qmxI8Nt8">Open Class Clown video folder</a></div>
+<div class="note">Do not pause the video to write notes. Tap the faces while you watch. Do not worry about every unfamiliar word. Experience the story first.</div></section><section id="s6" data-c="s6"><div class="stage">TDL Stage 6 · Intake response</div><h2>Your first response</h2>
+<div class="grid"><div class="card"><h3>1. Remember</h3><p>Write two moments you remember from the film.</p><textarea placeholder="Moment 1...&#10;Moment 2..."></textarea></div>
+<div class="card"><h3>2. Feel and think</h3><p>How do you feel about Craig's situation?</p><select><option value="" selected disabled>Choose one</option><option>Sorry for him</option><option>Surprised</option><option>Concerned</option><option>I understand him</option><option>Not sure yet</option></select><textarea placeholder="I feel this way because ..."></textarea></div></div>
+<p><b>Talk with a partner:</b> Did the film change the way you think about people who are called “the class clown”?</p></section><section id="s7" data-c="s7"><div class="stage">TDL Stage 7 · First development activity</div><h2>A message from Craig</h2>
+<p>Imagine you are Craig after the events in the film. Write a short diary entry about your feelings and what you want others to understand.</p>
+<div class="note"><b>Write 90–120 words.</b> You may use these prompts: What do people think about you? What is really happening in your life? How do you feel about your father's expectations? What would you like people to understand?</div>
+<label>Your first draft</label><textarea id="draft" placeholder="Dear Diary,&#10;&#10;Today..."></textarea><div class="small">Suggested length: 90–120 words. You can estimate your word count when you finish.</div>
+<div class="note">Focus on your ideas first. You will improve this draft later.</div></section><section id="s8" data-c="s8"><div class="stage">TDL Stage 8 · Input response</div><h2>Notice the expressions</h2>
+<p>Read the relevant lines in the full transcript in Learning Materials. Choose the meaning that best fits each expression in the story.</p>
+<div class="card"><b>1. “Everyone thinks my life is a piece of cake.”</b><p class="small">What does this expression suggest?</p>
+<label class="choice"><input type="radio" name="expr1" value="a"> Other people think her life is easy.</label>
+<label class="choice"><input type="radio" name="expr1" value="b"> She enjoys baking cakes.</label></div>
+<div class="card"><b>2. “His dad pulls the strings.”</b><p class="small">What does Chloe mean?</p>
+<label class="choice"><input type="radio" name="expr2" value="a"> Craig's father controls or strongly influences him.</label>
+<label class="choice"><input type="radio" name="expr2" value="b"> Craig's father works in a theatre.</label></div>
+<div class="card"><b>3. “My life’s a juggling act.”</b><p class="small">What does Chloe mean at the end?</p>
+<label class="choice"><input type="radio" name="expr3" value="a"> She has several pressures or difficulties to manage.</label>
+<label class="choice"><input type="radio" name="expr3" value="b"> She wants to become a circus performer.</label></div>
+<div class="note">Compare your choices with a partner. Use the transcript to explain how you understood each expression.</div>
+<details class="card"><summary><b>Check your understanding</b></summary>
+<p>1. Other people think Chloe’s life is easy.</p>
+<p>2. Craig’s father controls or strongly influences him.</p>
+<p>3. Chloe means that her life involves several pressures or difficulties to manage.</p>
+</details>
+<div class="note">Focus on meaning in context. You do not need to analyse difficult grammar or learn long definitions.</div></section><section id="s9" data-c="s9"><div class="stage">TDL Stage 9 · Research activity</div><h2>One quick discovery</h2>
+<p>Find out one new idea that helps you understand Craig. Follow these 3 steps:</p>
+<ol><li><b>Choose</b> one question below.</li><li><b>Discuss</b> it with a classmate for 2 minutes. You can also read a short text from your teacher.</li><li><b>Write</b> your answer in 1–2 sentences. Say what you found out and how it connects to Craig.</li></ol>
+<div class="card"><b>Step 1 · Choose one question:</b>
+<label class="choice"><input type="radio" name="research" value="Why do parents sometimes put pressure on students?">Why do parents sometimes put pressure on students?</label>
+<label class="choice"><input type="radio" name="research" value="How can labels affect the way people feel?">How can labels affect the way people feel?</label>
+<label class="choice"><input type="radio" name="research" value="How can friends support someone under pressure?">How can friends support someone under pressure?</label>
+</div>
+<label>Step 3 · Write your answer. Use this sentence to help you:</label><textarea style="min-height:70px" placeholder="I found out that ... This is like Craig because ..."></textarea>
+<div class="note"><b>Example:</b> I found out that labels can make people feel alone. This is like Craig because everyone calls him “the class clown,” but nobody asks how he really feels.</div></section><section id="s10" data-c="s10"><div class="stage">TDL Stage 10 · Second development activity</div><h2>Improve your diary</h2>
+<p>Return to your first diary entry from Stage 7. Make it clearer, use a suitable expression from Stage 8 where it fits, and add one useful idea from Stage 9.</p>
+<div class="card"><b>Quick checklist</b>
+<label><input type="checkbox"> I explained Craig's feelings.</label>
+<label><input type="checkbox"> I included what other people expect from him.</label>
+<label><input type="checkbox"> I used a suitable expression from Stage 8 where it fits.</label>
+<label><input type="checkbox"> I added one idea from Stage 9.</label>
+</div>
+<label>Write your improved diary entry (90–120 words).</label><textarea placeholder="Dear Diary,&#10;&#10;Today..."></textarea>
+<div class="note">You do not need to change everything. Improve your first draft. Your teacher gives feedback after you finish.</div><div class="card savebox"><h3>Save or submit your answers</h3>
+<p>You have finished! Save your answers and send them to your teacher in the way your teacher asks (email, WhatsApp or class platform).</p>
+<div class="small" id="sname-show"></div>
+<div class="actions"><button type="button" class="btn" id="bdl">⬇ Save as file</button><button type="button" class="btn alt" id="bcp">📋 Copy answers</button></div>
+<div class="result" id="smsg" aria-live="polite"></div>
+<details><summary><b>Preview my answers</b></summary><pre id="prev"></pre></details></div>
+</section><section id="materials" data-c="materials"><div class="stage">Materials</div><h2>Video and transcript</h2>
+<div class="card"><h3>1. Core video · Class Clown</h3>
+<p>Open the Google Drive folder and watch the short film Class Clown.</p>
+<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/17aCrPBiC1kErmx1uXbZ2Wp30qmxI8Nt8">Open Class Clown video folder</a>
+</div>
+<div class="card"><h3>2. Video transcript · Class Clown</h3>
+<p>Open the transcript when you reach Stage 8. During Stage 5, watch the film first without reading the transcript.</p>
+<details><summary><b>Show full video transcript</b></summary>
+<div style="padding-top:4px">
+<p><b>Chloe (narrator):</b> Everyone thinks my life is a piece of cake. They think my life’s a beach. Just because I get good grades they think I have it easy. It could be worse, at least I’m not Craig. Everyone else in this place belongs somewhere. If you’re a Jock, an Emo or a girlie girl then you find that others like you and you stick together. I don’t fit in anywhere.</p>
+<p><b>Teacher:</b> This morning, Stephano and Trinculo: the role of the clowns in Shakespeare’s ‘The Tempest’.</p>
+<p><b>Craig:</b> Sorry I’m late, Miss.</p>
+<p><b>Teacher:</b> Oh, Craig. Right on cue.</p>
+<p><b>Chloe:</b> Everyone calls Craig the class clown, but not in a good way. This place is like a circus, but Craig’s not the clown.</p>
+<p><b>Teacher:</b> Chloe Davies! Daydreaming is not permitted.</p>
+<p><b>Chloe:</b> Did you get your results this morning?</p>
+<p><b>Craig:</b> Yeah.</p>
+<p><b>Chloe:</b> I heard the shouting.</p>
+<p><b>Craig:</b> Dad was just encouraging me.</p>
+<p><b>Chloe:</b> He shouldn’t treat you like that.</p>
+<p><b>Craig:</b> It’s not really any of your business.</p>
+<p><b>Chloe:</b> Craig’s not a clown, he’s a puppet. His dad pulls the strings.</p>
+<p><b>Teacher:</b> This morning, Shakespeare’s genius: juggling comedy and tragedy. Ah, Craig!</p>
+<p><b>Chloe:</b> Craig, catch it!</p>
+<p><b>Craig:</b> Thanks.</p>
+<p><b>Chloe:</b> For what?</p>
+<p><b>Craig:</b> For what you said yesterday. My dad shouldn’t treat me like that. So I went home and told him.</p>
+<p><b>Chloe:</b> How did he take it?</p>
+<p><b>Craig:</b> Not very well. See you later.</p>
+<p><b>Chloe:</b> Craig.</p>
+<p><b>Craig:</b> Yeah?</p>
+<p><b>Chloe:</b> Can you teach me how to do that?</p>
+<p><b>Craig:</b> Sure, no problem. Bye.</p>
+<p><b>Chloe:</b> Everybody thinks my life is a piece of cake. They think my life’s a beach. It’s not. My life’s a juggling act.</p>
+</div></details>
+<div class="note">Use this transcript to review the expressions and language used in the film. The video remains the main learning material.</div>
+</div>
+<div class="card"><h3>3. How to use the materials</h3>
+<ul><li>Stage 4: Complete the preparation activity before watching.</li><li>Stage 5: Watch the video from beginning to end without interruption.</li><li>Stage 6: Share your personal response without checking the transcript.</li><li>Stage 8: Return to selected expressions in the transcript to notice meaning and language use.</li></ul>
+</div>
+</section><section id="refs" data-c="refs"><div class="stage">References</div><h2>Sources and framework</h2>
+<p>Tomlinson, B. (Ed.). <i>Developing Materials for Language Teaching</i>, 3rd edition. Text-Driven Approach framework.</p>
+<p>Tomlinson, B. Text-Driven Learning ten-stage framework.</p>
+<p>Core audiovisual text: <i>Class Clown</i>, Google Drive video folder: <a target="_blank" href="https://drive.google.com/drive/folders/17aCrPBiC1kErmx1uXbZ2Wp30qmxI8Nt8">Open video folder on Google Drive</a>.</p><p>Film transcript: <i>Class Clown</i> (available in Learning Materials).</p></section>
+<footer>Beyond the Label · Original learning unit · B2 · Ages 17–19.</footer>
+</div>
+</main>
+<script>
+(function(){
+var T=["overview", "materials", "refs"],S=["s4", "s5", "s6", "s7", "s8", "s9", "s10", "materials"],role='student',$=function(i){return document.getElementById(i)};
+var NM={"overview": "Overview", "s4": "Prepare", "s5": "Watch", "s6": "Respond", "s7": "Create", "s8": "Notice", "s9": "Explore", "s10": "Improve", "materials": "Materials", "refs": "References"};
+function show(r){
+ var isSec=document.getElementById(r)&&document.getElementById(r).tagName==='SECTION';
+ if(isSec&&T.indexOf(r)>-1&&S.indexOf(r)<0)role='teacher';else if(isSec&&S.indexOf(r)>-1&&T.indexOf(r)<0)role='student';
+ if(r==='teacher'||r==='student')role=r;
+ $('home').hidden=r!=='home'&&r!==''&&true&&(r==='teacher'||r==='student'||isSec);
+ $('menu-teacher').hidden=r!=='teacher';$('menu-student').hidden=r!=='student';$('app').hidden=!isSec;
+ if(isSec){
+  var L=role==='teacher'?T:S,k=L.indexOf(r);
+  document.querySelectorAll('#app section').forEach(function(x){x.classList.toggle('on',x.id===r)});
+  var n=$('nav');n.innerHTML='<a href="#'+role+'" data-go="'+role+'" style="background:#FFA62B">☰ Menu</a>'+L.map(function(i){return '<a href="#'+i+'" data-go="'+i+'" data-c="'+i+'"'+(i===r?' class="cur"':'')+'>'+NM[i]+'</a>'}).join('');
+  var c=n.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest'});
+  var sec=$(r),old=sec.querySelector('.pn');if(old)old.remove();
+  var d=document.createElement('div');d.className='pn';
+  d.innerHTML=(k>0?'<a class="btn alt" href="#'+L[k-1]+'" data-go="'+L[k-1]+'">← Back</a>':'<a class="btn alt" href="#'+role+'" data-go="'+role+'">← Menu</a>')+(k<L.length-1?'<a class="btn" href="#'+L[k+1]+'" data-go="'+L[k+1]+'">Next →</a>':'<a class="btn" href="#'+role+'" data-go="'+role+'">Menu</a>');
+  sec.appendChild(d);
+  $('hb').setAttribute('data-go','home');
+ }
+ window.scrollTo(0,0);
+}
+function go(r){try{history.replaceState(null,'',r==='home'?location.pathname+location.search:'#'+r)}catch(e){}show(r)}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.getAttribute('data-go'))});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'home')});
+show(location.hash.slice(1)||'home');
+})();
+</script>
+<script>
+(function(){
+var S=['s4','s5','s6','s7','s8','s9','s10'],$=function(i){return document.getElementById(i)};
+// mood tap
+document.querySelectorAll('.mt').forEach(function(b){b.addEventListener('click',function(){
+ var n=(+b.getAttribute('data-n')||0)+1;b.setAttribute('data-n',n);b.classList.add('has');b.querySelector('.n').textContent=n;});});
+$('mreset').addEventListener('click',function(){document.querySelectorAll('.mt').forEach(function(b){b.setAttribute('data-n',0);b.classList.remove('has');b.querySelector('.n').textContent='';});});
+// name required before starting
+document.addEventListener('click',function(e){
+ var a=e.target.closest('#menu-student [data-go]');
+ if(a&&!$('sname').value.trim()){e.preventDefault();e.stopImmediatePropagation();
+  var h=$('nhint');h.textContent='Please write your name first.';h.classList.add('err');$('sname').focus();}
+},true);
+$('sname').addEventListener('input',function(){var h=$('nhint');h.classList.remove('err');h.textContent='Write your name first, then tap a card to start.';
+ $('sname-show').textContent=this.value.trim()?'Name: '+this.value.trim():'';});
+function txt(el){return el.textContent.replace(/\s+/g,' ').trim()}
+function qOf(el,isText){
+ var p=el.previousElementSibling;
+ if(isText&&p&&p.tagName==='LABEL')return txt(p);
+ var c=el.closest('.card,.activity');var h=c&&(c.querySelector('b')||c.querySelector('h3'));return h?txt(h):(el.placeholder||'');}
+function compile(){
+ var name=$('sname').value.trim();
+ var o='BEYOND THE LABEL · B2 TDL learning unit\nName: '+(name||'(no name)')+'\nDate: '+new Date().toLocaleDateString()+'\n';
+ S.forEach(function(id){
+  var sec=$(id),L=[];
+  sec.querySelectorAll('input,textarea,select,.mt').forEach(function(el){
+   if(el.closest('.savebox'))return;
+   if(el.classList.contains('mt')){var n=+el.getAttribute('data-n')||0;if(n)L.push('Mood tap: '+el.getAttribute('data-m')+' x'+n);}
+   else if(el.type==='radio'){if(el.checked)L.push(qOf(el)+' → '+txt(el.parentElement));}
+   else if(el.type==='checkbox'){if(el.checked)L.push('✓ '+txt(el.parentElement));}
+   else if(el.tagName==='SELECT'){if(el.value)L.push(qOf(el)+' → '+el.value);}
+   else if(el.value.trim()){L.push(qOf(el,true)+'\n'+el.value.trim());}
+  });
+  o+='\n== '+txt(sec.querySelector('.stage'))+' · '+txt(sec.querySelector('h2'))+' ==\n'+(L.length?L.join('\n\n'):'(no answer)')+'\n';
+ });
+ return o;}
+function msg(t,ok){var m=$('smsg');m.textContent=t;m.style.color=ok===false?'#b3261e':'';}
+function needName(){if(!$('sname').value.trim()){msg('Please write your name first (Student menu).',false);return true}return false}
+$('bdl').addEventListener('click',function(){
+ if(needName())return;
+ var t=compile(),f='TDL-'+$('sname').value.trim().replace(/[^\w]+/g,'_')+'.txt';
+ try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=f;document.body.appendChild(a);a.click();a.remove();msg('Saved as '+f+'. Send this file to your teacher.');}
+ catch(e){msg('Could not save a file here. Use Copy answers instead.',false);}});
+$('bcp').addEventListener('click',function(){
+ if(needName())return;
+ var t=compile();
+ function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');msg('Copied! Paste your answers and send them to your teacher.')}catch(e){msg('Could not copy. Open Preview and copy the text.',false)}x.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){msg('Copied! Paste your answers and send them to your teacher.')},fb);else fb();});
+document.querySelector('.savebox details').addEventListener('toggle',function(){$('prev').textContent=compile();});
+})();
+</script></body></html>
